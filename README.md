@@ -1,6 +1,8 @@
-# NY工具箱
+# 老闭灯工具箱
 
-NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：深色 + 紫色视觉风格，集成 **VODKA 更新实时提醒 / 中文更新日志**、**扩展应用下载**、**定时关机**、**一键搜索**、**文件格子** 与 **电脑检查优化**，并支持 **工具箱自身检查更新、一键安装并重启**。
+老闭灯工具箱（原 NY工具箱 / NY Toolbox）是一个个人专属的 Windows 桌面工具箱：深色 + 紫色视觉风格，集成 **VODKA 更新实时提醒 / 中文更新日志**、**扩展应用下载**、**定时关机**、**一键搜索**、**文件格子** 与 **电脑检查优化**，并支持 **工具箱自身检查更新、一键安装并重启**。
+
+> 自 v1.4.2 起正式更名为「老闭灯工具箱」，GitHub 仓库地址、配置目录与更新资产名保持不变，旧版可直接通过内置更新升级。
 
 ## 功能特性
 
@@ -22,23 +24,23 @@ NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：�
 
 ### 其他
 - **系统托盘**：关闭窗口可最小化到托盘，可在托盘/设置中恢复。
-- **安装包**：支持桌面快捷方式、开始菜单快捷方式与一键卸载，安装到当前用户目录，无需管理员权限。
+- **安装包**：支持桌面快捷方式、开始菜单快捷方式与一键卸载，安装到当前用户目录，无需管理员权限；会自动清理旧版「NY工具箱」快捷方式。
 - **全中文界面**：深色紫调 UI，配置保存在 %APPDATA%\PersonalToolbox。
 
 ## 下载
 
 前往 [Releases](https://github.com/LA-PD/NY-Toolbox/releases/latest) 下载最新版本：
 
-- **NYToolbox-Setup.exe**：推荐安装包（用户目录安装，带快捷方式与卸载项）。
-- **NYToolbox.exe**：绿色版，直接运行即可。
+- **老闭灯工具箱安装包.exe**（Release 资产名 NYToolbox-Setup.exe）：推荐安装包，用户目录安装，带快捷方式与卸载项。
+- **老闭灯工具箱.exe**（Release 资产名 NYToolbox.exe）：绿色版，直接运行即可。
 - **NYToolbox.exe.sha256**：主程序 SHA-256 校验文件。
 
 ## 安装与卸载
 
-1. 下载并运行 NYToolbox-Setup.exe。
-2. 点击「一键安装」，程序会安装到 %LOCALAPPDATA%\Programs\NYToolbox。
-3. 安装完成后可勾选「安装完成后启动」，或通过桌面 / 开始菜单的「NY工具箱」快捷方式启动。
-4. 卸载：在 Windows「设置 → 应用」中找到「NY工具箱」卸载，或运行安装目录下的 NY工具箱.exe --uninstall。个人配置与翻译缓存会保留。
+1. 下载并运行老闭灯工具箱安装包.exe。
+2. 点击「一键安装」，程序会安装到 %LOCALAPPDATA%\Programs\老闭灯工具箱。
+3. 安装完成后可勾选「安装完成后启动」，或通过桌面 / 开始菜单的「老闭灯工具箱」快捷方式启动。
+4. 卸载：在 Windows「设置 → 应用」中找到「老闭灯工具箱」卸载，或运行安装目录下的 老闭灯工具箱.exe --uninstall。个人配置与翻译缓存会保留。
 
 ## 自动更新怎么工作
 
@@ -57,9 +59,9 @@ NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：�
 
 ## 发布新版本（维护者）
 
-1. 修改 Program.cs / app.manifest 中的版本号并重新编译 NYToolbox.exe。
-2. 重新生成 NYToolbox.exe.sha256，运行安装包工程重新打包 NYToolbox-Setup.exe。
-3. 在 GitHub 创建新标签的 Release（例如 v1.4.1），上传 NYToolbox.exe、NYToolbox.exe.sha256、NYToolbox-Setup.exe。
+1. 修改 Program.cs / app.manifest 中的版本号并重新编译 老闭灯工具箱.exe。
+2. 重新生成 NYToolbox.exe.sha256（Release 资产），运行安装包工程重新打包 老闭灯工具箱安装包.exe。
+3. 在 GitHub 创建新标签的 Release（例如 v1.4.2），上传 NYToolbox.exe、NYToolbox.exe.sha256、NYToolbox-Setup.exe。
 4. 已安装的工具箱会在下次启动或定时检查时识别到新版本并提示更新。
 
 ## 说明
