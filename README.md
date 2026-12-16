@@ -8,6 +8,7 @@ NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：�
 - **VODKA 更新提醒**：定时检测 VODKA 新版本，官方发布后自动弹窗，并展示自动翻译为中文的更新日志；板块内新增「从 GitHub 下载 VODKA」通道，直达原作者仓库最新 Release。
 - **自身版本更新**：左下角实时显示更新状态，点击即可检查更新；发现新版本自动弹窗展示更新内容，支持一键安装并重启并校验 SHA-256。
 - **扩展应用**：图吧工具箱、微软电脑管家（直达 Microsoft Store）、网易 UU 远程，支持检查最新版本与官方下载。
+- **下载位置自选**：工具箱内所有下载（图吧工具箱安装包、网易 UU 远程安装包、工具箱自身更新包）在开始下载前都会弹窗「选择下载位置」，列出本机可用磁盘与剩余空间，可点击切换磁盘、直接修改路径或浏览文件夹；自动记住上次选择的文件夹，取消则不会下载或创建任何文件。
 
 ### 效率工具
 - **定时关机**：可设置小时 / 分钟 / 秒，支持关机与重启，重启前可设置多分钟提醒并随时取消。
@@ -43,8 +44,8 @@ NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：�
 
 - 工具箱启动时以及运行期间定时检查本仓库最新 Release（优先读取 https://github.com/LA-PD/NY-Toolbox/releases.atom ，失败时回退 GitHub API）。
 - 发现版本更高时，自动弹窗展示版本号、发布日期与中文更新说明；左下角更新卡片同步高亮为「发现新版本」。
-- 点击「立即安装并重启」后，下载 Release 中的 NYToolbox.exe，并校验 SHA-256（NYToolbox.exe.sha256 或 GitHub 摘要）。
-- 校验通过后，由更新器等待旧进程退出，替换程序并自动启动新版本。
+- 点击「立即安装并重启」后，先弹窗让你选择更新包保存到哪个磁盘/文件夹，再下载 Release 中的 NYToolbox.exe 并校验 SHA-256。
+- 校验通过后，由更新器等待旧进程退出，替换程序并自动启动新版本（支持更新包保存在其他磁盘）。
 
 ## 相关链接
 
@@ -58,11 +59,12 @@ NY工具箱（NY Toolbox）是一个个人专属的 Windows 桌面工具箱：�
 
 1. 修改 Program.cs / app.manifest 中的版本号并重新编译 NYToolbox.exe。
 2. 重新生成 NYToolbox.exe.sha256，运行安装包工程重新打包 NYToolbox-Setup.exe。
-3. 在 GitHub 创建新标签的 Release（例如 v1.4.0），上传 NYToolbox.exe、NYToolbox.exe.sha256、NYToolbox-Setup.exe。
+3. 在 GitHub 创建新标签的 Release（例如 v1.4.1），上传 NYToolbox.exe、NYToolbox.exe.sha256、NYToolbox-Setup.exe。
 4. 已安装的工具箱会在下次启动或定时检查时识别到新版本并提示更新。
 
 ## 说明
 
 - 仅支持 Windows。
 - VODKA 更新提醒依赖你本地的 VODKA 安装目录与官方更新源。
+- 微软电脑管家通过 Microsoft Store 安装；VODKA 下载按钮跳转原作者 GitHub Release 页面（由浏览器选择保存位置）。
 - 本仓库仅用于个人工具箱发布与自动更新，请勿用于商业用途。
