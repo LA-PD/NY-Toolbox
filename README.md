@@ -4,6 +4,17 @@
 
 > 自 v1.4.2 起正式更名为「老闭灯工具箱」，GitHub 仓库地址、配置目录与更新资产名保持不变，旧版可直接通过内置更新升级。
 
+## v1.5.10 更新内容
+
+- **背景**：VODKA 原 GitHub 仓库 `skuza-oss/vodka` 于 2026-12-22 被 DMCA 下架（451），原作者迁至自建 Git `git.vodka.build`；2026-12-24 原作者宣布停止维护，原官网 `vodka.build` 返回 410 下线。最后一个正式版为 **v0.9.2**（2026-12-23 发布）。
+- **VODKA 板块更新官网下载地址与国内下载镜像**：
+  - **官网下载地址**：`https://git.vodka.build/skuza/vodka/releases/latest`（官方 Git 发布页）；「最近发布」卡片右上角按钮由「打开发布页」改为「官网下载地址」，直接打开该地址。
+  - **国内下载镜像**：`https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/latest`（GTA HUB 对官方 Git 的只读镜像，约 5 分钟同步一次）；卡片底部新增「国内下载镜像」快捷链接。
+  - **备份下载（GTA HUB）**：`https://git.gtahub.st/AlphaJack/vodka_backup/releases/latest`（官方下线后保留的 v0.9.2 完整安装包，SHA-256 与官方 `SHA256SUMS.txt` 一致）；卡片底部新增「备份下载（GTA HUB）」快捷链接。
+- **更新检查切换新源**：按「官网 `git.vodka.build` → 国内镜像 GTA HUB → 社区备份」顺序自动回退，状态栏显示本次实际使用的来源（官网 / 国内镜像 / GTA HUB 备份），不再请求已下架的 GitHub 仓库。
+- **一键下载最新启动器**：优先读取官网接口，失败自动改走 GTA HUB 备份接口，接口都不可用时回退到内置的 v0.9.2 官方校验值（`8661734d…`）固定下载地址，下载完成仍强制校验 SHA-256。
+- 版本号、安装包与说明同步更新至 v1.5.10。
+
 ## v1.5.9 更新内容
 
 - **VODKA 板块新增「一键下载运行库」**：一键补齐 VODKA `System → Runtimes / Get Runtimes` 所需的全部 10 项官方运行库组件——D3D12（Direct3D 12 Agility SDK 1.620.2）、DLSS 310.9.16、DLSS Ray Reconstruction、Reflex 2 Frame Warp、DLSS INT8 Accelerator、Streamline 2.14.16、MFG-Unlocker 1.7.3、AMD FidelityFX FSR 2.4.0、Intel XeSS SDK 3.0.2 与 SDL3 3.4.20，解决在 VODKA 内置下载运行库太慢的问题。
@@ -78,7 +89,7 @@
 ### 更新与下载
 
 - **VODKA 更新提醒**：定时检测 VODKA 新版本，官方更新后自动弹窗——最高优先级置顶并强制前台，像 QQ 抖一抖一样抖动窗口，展示自动翻译为中文的更新日志。
-- **VODKA 一键下载最新启动器**：板块内「一键下载最新启动器」自动查询原作者最新 Release（优先匹配 odka-win64.zip，GitHub API 不可用时使用镜像站接口，仍失败则回退 v0.7.7 固定地址并校验 SHA-256），弹窗自选保存位置后下载并校验 SHA-256；「打开发布页」可直达原作者 GitHub Release。
+- **VODKA 一键下载最新启动器**：板块内「一键下载最新启动器」自动查询新官方源 `git.vodka.build` 的最新发布（优先匹配 `vodka-win64.zip`）；官网不可达时自动回退 GTA HUB 国内镜像 / 社区备份接口，仍失败则回退内置 v0.9.2 固定地址并校验官方 SHA-256。弹窗自选保存位置后下载并校验 SHA-256；右上角「官网下载地址」直达官网发布页，「国内下载镜像」「备份下载（GTA HUB）」直达镜像与备份。
 - **VODKA 运行库一键下载**：一键下载 VODKA 官方 10 项运行库组件（D3D12 / DLSS / DLSS RR / LateWarp / DLSS INT8 / Streamline / MFG / FSR / XeSS / SDL3），GitHub 来源自动走加速镜像，全部文件按官方 SHA-256 校验，已存在且校验通过的文件自动跳过，弹窗自选保存位置，默认指向当前 VODKA 目录。
 - **自身版本更新**：左下角实时显示更新状态，点击即可检查更新；发现新版本自动弹窗展示更新内容，支持一键安装并重启并校验 SHA-256。
 - **下载位置自选**：工具箱内所有下载都会先弹窗让你选择保存到哪个磁盘与文件夹，并显示剩余空间；自动记住上次位置，取消则不会下载或创建文件。
@@ -155,7 +166,9 @@
 ## 相关链接
 
 - 本项目 Releases：https://github.com/LA-PD/NY-Toolbox/releases/latest
-- VODKA 原作者仓库：https://github.com/skuza-oss/vodka
+- VODKA 官网下载地址：https://git.vodka.build/skuza/vodka/releases/latest
+- VODKA 国内下载镜像（GTA HUB）：https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/latest
+- VODKA 备份下载（GTA HUB，最后正式版 v0.9.2）：https://git.gtahub.st/AlphaJack/vodka_backup/releases/latest
 - PortWatch 启动器排行：https://portwatch-vi.xyz/#effort-omonkey
 - VISE：https://github.com/letilav0/VISE
 - Menyoo DX12：https://github.com/joeplenty/menyoo-dx12
@@ -177,7 +190,7 @@
 ## 说明
 
 - 仅支持 Windows。
-- VODKA 更新提醒依赖你本地的 VODKA 安装目录与官方更新源；「一键下载最新启动器」下载的是官方压缩包，解压覆盖或按官方说明使用。
+- VODKA 更新提醒依赖你本地的 VODKA 安装目录与官方更新源（官网 `git.vodka.build`，国内镜像为 GTA HUB）；「一键下载最新启动器」下载的是官方压缩包，解压覆盖或按官方说明使用。VODKA 已于 2026-12-24 停止维护，最后正式版为 v0.9.2，GTA HUB 社区备份包 SHA-256 与官方 `SHA256SUMS.txt` 一致。
 - GTA6专区「排行进度」内置网页依赖系统 WebView2 Runtime（Windows 11 通常自带；Windows 10 如缺少请先安装微软 Edge WebView2 Runtime）。该组件只在进入排行进度分区时加载，不常驻后台。
 - GTA6 攻略、修改器、存档分享与 PortWatch 均为第三方资源，本站不托管任何文件；修改器仅建议用于单机模式，请自行查毒、备份存档并遵守原作者许可协议；更换存档前工具箱会自动备份原存档。
 - 微软电脑管家通过 Microsoft Store 安装。
