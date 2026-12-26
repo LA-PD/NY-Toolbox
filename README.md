@@ -1,8 +1,22 @@
 # 老闭灯工具箱
 
-老闭灯工具箱（原 NY工具箱 / NY Toolbox）是一个个人专属的 Windows 桌面工具箱：集成 **VODKA 更新实时提醒与中文更新日志**、**VODKA 历代版本一键降级**、**工具箱自身一键更新**、**实用软件下载与检查更新**、**GTA6专区（内置 PortWatch 排行进度、攻略与互动地图、修改器下载与教程、本地存档查找/更换与存档分享）**、**游戏功能**、**实时硬件监控**、**定时关机**、**双模式搜索** 与 **电脑检查优化（13 项）**，支持自动检查新版本、一键安装并重启。
+老闭灯工具箱（原 NY工具箱 / NY Toolbox）是一个个人专属的 Windows 桌面工具箱：集成 **VODKA / Darner 更新实时提醒与中文更新日志**、**VODKA / Darner 历代版本一键降级**、**Darner 运行库一键下载**、**工具箱自身一键更新**、**实用软件下载与检查更新**、**GTA6专区（内置 PortWatch 排行进度、攻略与互动地图、修改器下载与教程、本地存档查找/更换与存档分享）**、**游戏功能**、**实时硬件监控**、**定时关机**、**双模式搜索** 与 **电脑检查优化（13 项）**，支持自动检查新版本、一键安装并重启。
 
 > 自 v1.4.2 起正式更名为「老闭灯工具箱」，GitHub 仓库地址、配置目录与更新资产名保持不变，旧版可直接通过内置更新升级。
+
+## v1.5.12 更新内容
+
+- **新增「Darner 更新提示」板块**（侧边栏 VODKA 下方，绿色 D 图标，功能与 VODKA 板块对齐）：
+  - **背景**：Darner（原 VIctory-NVIDIA）是 GTA6 Xbox Series 构建 v1.0.2.1 的 Windows 兼容启动器；原 GitHub / Codeberg 仓库已被 DMCA 下架，现唯一官方发布源为 GTA HUB：`https://git.gtahub.st/TrustNo1/Darner`。
+  - **实时版本检测**：定时查询官方最新发布（`/api/v1/repos/TrustNo1/Darner/releases/latest`，失败自动回退到列表接口 `releases?limit=1`，20 秒超时）；按 `darner.exe` 的 SHA-256 对照内置的 **33 个官方版本表**（v2026.12.03.01 ～ v2026.12.25.01，全部带官方 SHA-256 与下载地址）识别本地版本；支持「启动时自动检查」「发现新版本弹窗」「后台定时检查」（每 1 分钟（实时）/ 5 / 15 / 30 分钟 / 1 / 6 小时）、忽略此版本；状态卡显示当前版本 → 最新版本、官方来源与上次检查时间；「预览更新弹窗」可随时预览中文更新日志。
+  - **Darner 目录**：默认 `D:\Darner`（未配置时自动探测），「浏览」选择目录后即时检测本地 `darner.exe` 与版本。
+  - **一键下载最新启动器**：自动查询最新发布 → 弹窗自选保存位置（默认 Darner 目录）→ 流式下载（支持断点续传）→ 强制校验官方 SHA-256 → 保存为 `darner.exe`，已存在时询问是否覆盖；完成后可直接打开文件夹。右上角「官网下载地址」直达 GTA HUB 发布页；卡片底部有「打开发布页」「官网 darner.app」「安装指南」「DLSS 5 指南」快捷链接。
+  - **历史版本 / 降级**：弹窗列出全部 33 个官方版本（发布日期、大小、官方 SHA-256、当前已安装 / 高于当前版本标记），选中即可一键切换；下载并校验后先把当前 `darner.exe` 备份到 `_backup_darner_<版本>` 再替换，并写入 `.darner-version.txt`（版本 / SHA-256 / 时间）；只替换 `darner.exe`，不修改数据目录、存档与其它文件；Darner 正在运行时先提示结束进程。
+  - **运行库一键下载（可选）**：弹窗列出 4 项组件并自动检测安装状态（✓ 已安装 / 未安装）——NVIDIA DLSS / 帧生成 / 光线重建（Streamline 2.14.16，12 个文件，装到 `%LOCALAPPDATA%\darner\nvidia-sdk\Streamline\bin\x64`）、AMD FidelityFX SDK 2.4.0（FSR 3 / 帧生成，装到 `%LOCALAPPDATA%\darner\amd-fidelityfx`）、SDL3 3.4.20 可选手柄支持（`SDL3.dll` 放到 Darner 目录）、Visual C++ 2015-2022 x64 运行库（微软官方安装包）；全部按官方 / 内置 SHA-256 校验，支持「全选」「仅选未安装」「全不选」，VC++ 安装包下载完成后询问是否立即安装。
+  - **更新弹窗**：复用 VODKA 更新弹窗（标题 / 大标题 / 来源均显示 Darner），置顶抖一抖提醒，附自动翻译的中文更新日志与中文 / 英文原文切换。
+  - **搜索索引**新增「Darner 更新提示」「Darner 运行库一键下载」「Darner 启动器下载」条目；支持 `--page=darner` 启动参数直达该页。
+- **D 盘 Darner 启动器（`D:\Darner`）**：已下载官方最新版 v2026.12.25.01（`darner.exe`，38,256,128 字节，官方 SHA-256 `8d4682890b4eab29722c6bb5cee10222394f2304fcde1ff04b975e34741ddc95` 校验一致），并补齐本机运行库（Streamline 2.14.16 含 `nvngx_dlssd.dll`、FidelityFX FSR、SDL3、VC++ 2015-2022），附中文《使用说明.txt》。
+- 版本号、安装包与说明同步更新至 v1.5.12。
 
 ## v1.5.11 更新内容
 
@@ -103,6 +117,10 @@
 - **VODKA 一键下载最新启动器**：板块内「一键下载最新启动器」自动查询新官方源 `git.vodka.build` 的最新发布（优先匹配 `vodka-win64.zip`）；官网不可达时自动回退 GTA HUB 国内镜像 / 社区备份接口，仍失败则回退内置 v0.9.2 固定地址并校验官方 SHA-256。弹窗自选保存位置后下载并校验 SHA-256；右上角「官网下载地址」直达官网发布页，「国内下载镜像」「备份下载（GTA HUB）」直达镜像与备份。
 - **VODKA 运行库可选下载**：弹窗列出 VODKA 官方 10 项运行库组件（D3D12 / DLSS / DLSS RR / LateWarp / DLSS INT8 / Streamline / MFG / FSR / XeSS / SDL3）并自动检测安装状态（✓ 已安装 / 未安装），可逐项勾选（支持「全选」「仅选未安装」「全不选」）；只下载勾选的组件，GitHub 来源自动走加速镜像，全部文件按官方 SHA-256 校验，已存在且校验通过的文件自动跳过，弹窗自选保存位置，默认指向当前 VODKA 目录。
 - **VODKA 历史版本 / 降级**：收录 39 个可下载的历代版本（v0.4.3 ～ v0.9.2 及 rc 预览版），标注发布日期、包大小、官方 SHA-256 与当前安装状态；选中后一键降级 / 升级并直接替换原版本，替换前自动把当前版本备份到 `_backup_vodka_<版本>`，失败自动还原，不影响 `mods`、`profiles`、运行库与 VISE。
+- **Darner 更新提醒**：定时检测 Darner 新版本（官方源 GTA HUB `git.gtahub.st/TrustNo1/Darner`，接口失败自动回退），官方发布后自动弹窗——置顶并强制前台、抖动窗口、展示自动翻译为中文的更新日志；按 `darner.exe` 的 SHA-256 对照内置 33 个官方版本表识别本地版本。
+- **Darner 一键下载最新启动器**：自动查询官方最新发布，弹窗自选保存位置（默认 Darner 目录），下载并强制校验官方 SHA-256 后保存为 `darner.exe`；右上角「官网下载地址」直达发布页，另有官网、安装指南、DLSS 5 指南快捷链接。
+- **Darner 运行库可选下载**：4 项组件（DLSS / Streamline 2.14.16、AMD FidelityFX FSR、SDL3 手柄支持、VC++ 2015-2022 x64）自动检测安装状态，可逐项勾选（全选 / 仅选未安装 / 全不选），按官方 SHA-256 校验，DLSS / FSR 装入 `%LOCALAPPDATA%\darner`，SDL3 装入 Darner 目录。
+- **Darner 历史版本 / 降级**：收录 33 个官方版本（v2026.12.03.01 ～ v2026.12.25.01），选中后一键切换，替换前自动把当前 `darner.exe` 备份到 `_backup_darner_<版本>` 并写入 `.darner-version.txt`，只替换 `darner.exe`，不动数据目录与存档。
 - **自身版本更新**：左下角实时显示更新状态，点击即可检查更新；发现新版本自动弹窗展示更新内容，支持一键安装并重启并校验 SHA-256。
 - **下载位置自选**：工具箱内所有下载都会先弹窗让你选择保存到哪个磁盘与文件夹，并显示剩余空间；自动记住上次位置，取消则不会下载或创建文件。
 
@@ -139,7 +157,7 @@
 ### 效率工具
 
 - **定时关机**：可设置小时 / 分钟 / 秒，支持关机、重启与锁定；支持关机前多分钟提醒与关机瞬间弹窗提示，可随时取消。
-- **搜索**：标题栏放大镜或 `Ctrl+Alt+N` 呼出，可选「本电脑文件」与「工具箱内容」两种模式（工具箱内容已覆盖 GTA6专区及其攻略、修改器、存档与存档分享条目）；待办与随记在「设置 → 待办随记」中管理。
+- **搜索**：标题栏放大镜或 `Ctrl+Alt+N` 呼出，可选「本电脑文件」与「工具箱内容」两种模式（工具箱内容已覆盖 GTA6专区及其攻略、修改器、存档与存档分享条目，以及 Darner 更新提示 / 运行库一键下载 / 启动器下载）；待办与随记在「设置 → 待办随记」中管理。
 - **设置**：主题配色（紫色、海蓝、翠绿、橙色、玫红等）、日夜模式（深色 / 浅色 / 跟随系统）、托盘行为、全局快捷键、下载目录记忆、记忆守护等，保存后即时应用并自动重载界面。
 
 ### 电脑检查与优化（13 项）
@@ -181,6 +199,10 @@
 - VODKA 官网下载地址：https://git.vodka.build/skuza/vodka/releases/latest
 - VODKA 国内下载镜像（GTA HUB）：https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/latest
 - VODKA 备份下载（GTA HUB，最后正式版 v0.9.2）：https://git.gtahub.st/AlphaJack/vodka_backup/releases/latest
+- Darner 官方发布页（GTA HUB，唯一官方源）：https://git.gtahub.st/TrustNo1/Darner/releases
+- Darner 官网：https://darner.app/zh/
+- Darner 安装指南：https://darner.app/zh/install/
+- Darner DLSS 5 指南：https://darner.app/zh/dlss-5/
 - PortWatch 启动器排行：https://portwatch-vi.xyz/#effort-omonkey
 - VISE：https://github.com/letilav0/VISE
 - Menyoo DX12：https://github.com/joeplenty/menyoo-dx12
@@ -203,6 +225,7 @@
 
 - 仅支持 Windows。
 - VODKA 更新提醒依赖你本地的 VODKA 安装目录与官方更新源（官网 `git.vodka.build`，国内镜像为 GTA HUB）；「一键下载最新启动器」下载的是官方压缩包，解压覆盖或按官方说明使用。VODKA 已于 2026-12-24 停止维护，最后正式版为 v0.9.2，GTA HUB 社区备份包 SHA-256 与官方 `SHA256SUMS.txt` 一致。「历史版本 / 降级」的 39 个可下载版本同样来自 GTA HUB 镜像（对原 GitHub 仓库、官方 Git 与社区备份仓的只读镜像），下载后强制按官方 SHA-256 校验。
+- Darner 更新提醒依赖官方发布源 GTA HUB（`git.gtahub.st/TrustNo1/Darner`，原 GitHub / Codeberg 仓库已被 DMCA 下架）；「历史版本 / 降级」的 33 个版本与「一键下载最新启动器」都按内置的官方 SHA-256 强制校验。Darner 不是独立游戏，只针对你自有的 GTA VI Xbox Series 零售构建 v1.0.2.1（`game_scarlett_master.exe`、`data\ttdb\graphics\ttdb_graphics.ttpf`）运行：把 `darner.exe` 复制到 `game_scarlett_master.exe` 所在目录双击，或设置环境变量 `DARNER_GAME_DIR`；首次启动会弹 UAC 把 NVIDIA 着色器堆提到 2048 MiB。DLSS 5 的 `nvngx_dlssnr.dll` 自 v2026.12.17.01 起不再内置，需从官方 Fluxer 频道（https://fluxer.gg/tvbi7U5D）手动下载后放到游戏目录的 `darner.exe` 旁。
 - GTA6专区「排行进度」内置网页依赖系统 WebView2 Runtime（Windows 11 通常自带；Windows 10 如缺少请先安装微软 Edge WebView2 Runtime）。该组件只在进入排行进度分区时加载，不常驻后台。
 - GTA6 攻略、修改器、存档分享与 PortWatch 均为第三方资源，本站不托管任何文件；修改器仅建议用于单机模式，请自行查毒、备份存档并遵守原作者许可协议；更换存档前工具箱会自动备份原存档。
 - 微软电脑管家通过 Microsoft Store 安装。
