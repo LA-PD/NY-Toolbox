@@ -1,8 +1,21 @@
 # 老闭灯工具箱
 
-老闭灯工具箱（原 NY工具箱 / NY Toolbox）是一个个人专属的 Windows 桌面工具箱：集成 **VODKA / Darner 更新实时提醒与中文更新日志**、**VODKA / Darner 历代版本一键降级**、**Darner 运行库一键下载**、**工具箱自身一键更新**、**实用软件下载与检查更新**、**GTA6专区（内置 PortWatch 排行进度、攻略与互动地图、修改器下载与教程、本地存档查找/更换与存档分享）**、**游戏功能**、**实时硬件监控**、**定时关机**、**双模式搜索** 与 **电脑检查优化（13 项）**，支持自动检查新版本、一键安装并重启。
+老闭灯工具箱（原 NY工具箱 / NY Toolbox）是一个个人专属的 Windows 桌面工具箱：集成 **VODKA / Darner / LarpMoreBetter 更新实时提醒与中文更新日志**、**VODKA / Darner / LarpMoreBetter 历代版本一键安装 / 降级**、**Darner / LarpMoreBetter 运行库一键下载**、**工具箱自身一键更新**、**实用软件下载与检查更新**、**GTA6专区（内置 PortWatch 排行进度、攻略与互动地图、修改器下载与教程、本地存档查找/更换与存档分享）**、**游戏功能**、**实时硬件监控**、**定时关机**、**双模式搜索** 与 **电脑检查优化（13 项）**，支持自动检查新版本、一键安装并重启。
 
 > 自 v1.4.2 起正式更名为「老闭灯工具箱」，GitHub 仓库地址、配置目录与更新资产名保持不变，旧版可直接通过内置更新升级。
+
+## v1.5.13 更新内容
+
+- **新增「LarpMoreBetter 更新提示」板块**（侧边栏 Darner 下方，青色 L 图标，功能与 VODKA / Darner 板块对齐）：
+  - **背景**：LarpMoreBetter（简称 LMB）是 GTA6 Xbox Series 版在 Windows 上的原生运行时（官方定位为把自有的主机游戏文件转换为本地 PC 运行时 `larp.exe`），官方发布源为 GTA HUB：`https://git.gtahub.st/larp-more-better/larp-more-better`（GitHub 另有镜像仓）。
+  - **实时版本检测**：定时查询官方最新发布（`/api/v1/repos/larp-more-better/larp-more-better/releases/latest`，失败自动回退 `releases?limit=1`，带 ETag 缓存）；按 `release-manifest.json` / `bin\version.json` / 启动器文件版本识别本地版本，对照内置 **10 个官方版本表**（v0.6.0 ～ v0.9.0，全部带官方 SHA-256 与下载地址）并自动获取官方 `SHA256SUMS.txt`（4 分卷 / 3 分卷旧版本也能准确校验）；支持「启动时自动检查」「发现新版本弹窗」「后台定时检查」（每 1 分钟（实时）/ 5 / 15 / 30 分钟 / 1 / 6 小时）、忽略此版本；状态卡显示当前版本 → 最新版本、官方来源与上次检查时间；弹窗附自动翻译为中文的更新日志（可切换中英文原文）。
+  - **LarpMoreBetter 目录**：默认自动探测（扫描固定磁盘根目录与一级子目录中名称含 LarpMoreBetter 且包含 `larp-launcher.exe` 的文件夹，多份取版本最高者，回退 `D:\LarpMoreBetter`），「浏览」选择目录后即时检测本地版本。
+  - **一键下载最新安装包**：查询最新发布 → 弹窗自选保存位置 → 下载（支持 `.zip` 单包或 `.zip.001 / .002 …` 分卷，分卷依次下载并支持断点续传、失败重试）→ 整包 SHA-256 校验 → 询问是否立即解压安装到当前 LMB 目录的父目录（解压为独立文件夹，如 `D:\LarpMoreBetter-0.9.0`）→ 自动迁移当前 `data\` 存档（只补缺不覆盖已有文件）与 `lmb.toml` 配置 → 询问是否把工具箱的 LMB 目录切换到新目录；右上角「官网下载页」直达官方下载页；卡片底部有「打开发布页」「官网 larp-more-better.com」「下载页」「安装指南」「硬件预设指南」快捷链接。
+  - **历史版本 / 降级**：弹窗列出全部 10 个官方版本（发布日期、包大小、分卷数、官方 SHA-256、当前已安装 / 高于当前版本标记、预览版标记），选中即可一键安装 / 降级；新版本解压为独立文件夹与当前版本并存（不覆盖当前版本），自动迁移存档与配置，并询问是否切换工具箱的 LMB 目录；LMB 正在运行时先提示结束进程（`larp-launcher` / `larp` / `larp-znver5`）。
+  - **运行库一键下载（可选）**：弹窗列出 5 项组件并自动检测安装状态（✓ 已安装 / 未安装）——NVIDIA DLSS / 帧生成 / Streamline 2.14.16（13 个文件 → `bin\streamline`）、AMD FidelityFX SDK 2.4.0（FSR 超分 / 帧生成，3 个 DLL → `bin\fsr`）、Intel XeSS 3.0.2（3 个 DLL → `bin\xess`）、SDL3 3.4.20 可选手柄支持（`SDL3.dll` → 根目录）、Visual C++ 2015-2022 x64 运行库（微软官方安装包）；全部按官方 / 内置 SHA-256 校验，GitHub 来源自动走加速镜像，支持「全选」「仅选未安装」「全不选」。
+  - **搜索索引**新增「LarpMoreBetter 更新提示」「LarpMoreBetter 历史版本 / 降级」「LarpMoreBetter 运行库一键下载」条目；支持 `--page=lmb` 启动参数直达该页；更新弹窗、保存位置弹窗与状态提示均带 LarpMoreBetter 品牌。
+- **D 盘 LarpMoreBetter 启动器已更新到最新版 v0.9.0「Moonshot」**（`D:\LarpMoreBetter-0.9.0`，官方安装包 243,009,532 字节，SHA-256 `34c116ac915a5f92837eb8f46fc3e67650c3c96d0df014c5ce8ea36ea7a47516` 校验一致；替换旧的 `D:\LarpMoreBetter-0.7.0-hotfix2`，原 `lmb.toml` 配置与 `data\` 存档共 53 个文件已合并迁移，旧配置另存为 `lmb.toml.0.7.0-hotfix2.bak`、存档备份为 `存档备份-0.7.0-hotfix2.zip`，附中文《使用说明.txt》）。
+- 版本号、安装包与说明同步更新至 v1.5.13。
 
 ## v1.5.12 更新内容
 
@@ -121,7 +134,10 @@
 - **Darner 一键下载最新启动器**：自动查询官方最新发布，弹窗自选保存位置（默认 Darner 目录），下载并强制校验官方 SHA-256 后保存为 `darner.exe`；右上角「官网下载地址」直达发布页，另有官网、安装指南、DLSS 5 指南快捷链接。
 - **Darner 运行库可选下载**：4 项组件（DLSS / Streamline 2.14.16、AMD FidelityFX FSR、SDL3 手柄支持、VC++ 2015-2022 x64）自动检测安装状态，可逐项勾选（全选 / 仅选未安装 / 全不选），按官方 SHA-256 校验，DLSS / FSR 装入 `%LOCALAPPDATA%\darner`，SDL3 装入 Darner 目录。
 - **Darner 历史版本 / 降级**：收录 33 个官方版本（v2026.12.03.01 ～ v2026.12.25.01），选中后一键切换，替换前自动把当前 `darner.exe` 备份到 `_backup_darner_<版本>` 并写入 `.darner-version.txt`，只替换 `darner.exe`，不动数据目录与存档。
-- **自身版本更新**：左下角实时显示更新状态，点击即可检查更新；发现新版本自动弹窗展示更新内容，支持一键安装并重启并校验 SHA-256。
+- **LarpMoreBetter 更新提醒**：定时检测 LarpMoreBetter（GTA6 Xbox Series 版 Windows 原生运行时，官方源 GTA HUB `git.gtahub.st/larp-more-better/larp-more-better`）新版本，官方发布后自动弹窗——置顶并强制前台、抖动窗口、展示自动翻译为中文的更新日志；按 `release-manifest.json` / `bin\version.json` / 启动器版本识别本地版本，对照内置 10 个官方版本表。
+- **LarpMoreBetter 一键下载最新安装包**：自动查询官方最新发布，下载支持 `.zip` 单包与 `.zip.001…` 分卷（断点续传），整包强制校验官方 SHA-256，可选择立即解压安装并自动迁移存档与 `lmb.toml`；右上角「官网下载页」直达官方下载页，另有发布页、官网、安装指南、硬件预设指南快捷链接。
+- **LarpMoreBetter 运行库可选下载**：5 项组件（DLSS / Streamline 2.14.16、AMD FidelityFX SDK 2.4.0、Intel XeSS 3.0.2、SDL3 手柄支持、VC++ 2015-2022 x64）自动检测安装状态，逐项勾选下载并严格校验 SHA-256。
+- **LarpMoreBetter 历史版本 / 降级**：收录 10 个官方版本（v0.6.0 ～ v0.9.0），选中后一键安装 / 降级为独立文件夹与当前版本并存，自动迁移存档与配置并可一键切换工具箱 LMB 目录。- **自身版本更新**：左下角实时显示更新状态，点击即可检查更新；发现新版本自动弹窗展示更新内容，支持一键安装并重启并校验 SHA-256。
 - **下载位置自选**：工具箱内所有下载都会先弹窗让你选择保存到哪个磁盘与文件夹，并显示剩余空间；自动记住上次位置，取消则不会下载或创建文件。
 
 ### GTA6专区
@@ -157,7 +173,7 @@
 ### 效率工具
 
 - **定时关机**：可设置小时 / 分钟 / 秒，支持关机、重启与锁定；支持关机前多分钟提醒与关机瞬间弹窗提示，可随时取消。
-- **搜索**：标题栏放大镜或 `Ctrl+Alt+N` 呼出，可选「本电脑文件」与「工具箱内容」两种模式（工具箱内容已覆盖 GTA6专区及其攻略、修改器、存档与存档分享条目，以及 Darner 更新提示 / 运行库一键下载 / 启动器下载）；待办与随记在「设置 → 待办随记」中管理。
+- **搜索**：标题栏放大镜或 `Ctrl+Alt+N` 呼出，可选「本电脑文件」与「工具箱内容」两种模式（工具箱内容已覆盖 GTA6专区及其攻略、修改器、存档与存档分享条目，以及 Darner / LarpMoreBetter 更新提示、历史版本、运行库与启动器下载）；待办与随记在「设置 → 待办随记」中管理。
 - **设置**：主题配色（紫色、海蓝、翠绿、橙色、玫红等）、日夜模式（深色 / 浅色 / 跟随系统）、托盘行为、全局快捷键、下载目录记忆、记忆守护等，保存后即时应用并自动重载界面。
 
 ### 电脑检查与优化（13 项）
@@ -203,6 +219,11 @@
 - Darner 官网：https://darner.app/zh/
 - Darner 安装指南：https://darner.app/zh/install/
 - Darner DLSS 5 指南：https://darner.app/zh/dlss-5/
+- LarpMoreBetter 官方发布页（GTA HUB）：https://git.gtahub.st/larp-more-better/larp-more-better/releases
+- LarpMoreBetter 官网：https://larp-more-better.com/
+- LarpMoreBetter 下载页：https://larp-more-better.com/downloads.html
+- LarpMoreBetter 安装指南：https://larp-more-better.com/guides/larp-more-better-download/
+- LarpMoreBetter 硬件预设指南：https://larp-more-better.com/guides/f10-settings-and-hardware-presets/
 - PortWatch 启动器排行：https://portwatch-vi.xyz/#effort-omonkey
 - VISE：https://github.com/letilav0/VISE
 - Menyoo DX12：https://github.com/joeplenty/menyoo-dx12
@@ -226,6 +247,7 @@
 - 仅支持 Windows。
 - VODKA 更新提醒依赖你本地的 VODKA 安装目录与官方更新源（官网 `git.vodka.build`，国内镜像为 GTA HUB）；「一键下载最新启动器」下载的是官方压缩包，解压覆盖或按官方说明使用。VODKA 已于 2026-12-24 停止维护，最后正式版为 v0.9.2，GTA HUB 社区备份包 SHA-256 与官方 `SHA256SUMS.txt` 一致。「历史版本 / 降级」的 39 个可下载版本同样来自 GTA HUB 镜像（对原 GitHub 仓库、官方 Git 与社区备份仓的只读镜像），下载后强制按官方 SHA-256 校验。
 - Darner 更新提醒依赖官方发布源 GTA HUB（`git.gtahub.st/TrustNo1/Darner`，原 GitHub / Codeberg 仓库已被 DMCA 下架）；「历史版本 / 降级」的 33 个版本与「一键下载最新启动器」都按内置的官方 SHA-256 强制校验。Darner 不是独立游戏，只针对你自有的 GTA VI Xbox Series 零售构建 v1.0.2.1（`game_scarlett_master.exe`、`data\ttdb\graphics\ttdb_graphics.ttpf`）运行：把 `darner.exe` 复制到 `game_scarlett_master.exe` 所在目录双击，或设置环境变量 `DARNER_GAME_DIR`；首次启动会弹 UAC 把 NVIDIA 着色器堆提到 2048 MiB。DLSS 5 的 `nvngx_dlssnr.dll` 自 v2026.12.17.01 起不再内置，需从官方 Fluxer 频道（https://fluxer.gg/tvbi7U5D）手动下载后放到游戏目录的 `darner.exe` 旁。
+- LarpMoreBetter（LMB）是 GTA6 Xbox Series 版在 Windows 上的原生运行时，官方发布源为 GTA HUB（`git.gtahub.st/larp-more-better/larp-more-better`，同时有 GitHub 镜像 `github.com/larp-more-better/larp-more-better`）；需自备正版 Xbox Series 版 GTA6 的游戏文件（在启动器「Source folder」选择游戏目录后点「Prepare to Play」完成 Native Setup）。「历史版本 / 降级」的 10 个版本与「一键下载最新安装包」都按官方 SHA-256 强制校验，分卷包校验的是拼接后的整包哈希。运行期缓存位于 `%LOCALAPPDATA%\larp-more-better\` 下（旧版 `cache-v07` 缓存约 8.6GB，升级后确认新版可正常运行即可手动删除旧缓存）。
 - GTA6专区「排行进度」内置网页依赖系统 WebView2 Runtime（Windows 11 通常自带；Windows 10 如缺少请先安装微软 Edge WebView2 Runtime）。该组件只在进入排行进度分区时加载，不常驻后台。
 - GTA6 攻略、修改器、存档分享与 PortWatch 均为第三方资源，本站不托管任何文件；修改器仅建议用于单机模式，请自行查毒、备份存档并遵守原作者许可协议；更换存档前工具箱会自动备份原存档。
 - 微软电脑管家通过 Microsoft Store 安装。
